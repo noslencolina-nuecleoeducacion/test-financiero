@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Financiero — Noslen Colina</title>
+<meta name="description" content="Descubre tu nivel financiero real en 3 minutos. Diagnóstico personalizado con plan de acción.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-50: #EEEDFE;
+    --purple-200: #AFA9EC;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+    --purple-900: #26215C;
+    --red-50: #FCEBEB;
+    --red-200: #F09595;
+    --red-400: #E24B4A;
+    --red-600: #A32D2D;
+    --amber-50: #FAEEDA;
+    --amber-100: #FAC775;
+    --amber-600: #854F0B;
+    --amber-800: #633806;
+    --green-50: #EAF3DE;
+    --green-100: #C0DD97;
+    --green-700: #27500A;
+    --green-800: #3B6D11;
+    --gray-100: #F7F6F2;
+    --gray-200: #ECEAE3;
+    --gray-400: #888780;
+    --gray-700: #444441;
+    --gray-900: #1A1A18;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--gray-100);
+    color: var(--gray-900);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .topbar {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gray-900);
+    text-decoration: none;
+  }
+  .logo span { color: var(--purple-600); }
+  .back-link {
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--gray-700); }
+
+  .card {
+    width: 100%;
+    max-width: 640px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    animation: fadeUp .4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    background: var(--purple-900);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.03);
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .card-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: .75rem;
+  }
+  .card-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,.65);
+    line-height: 1.6;
+  }
+
+  .card-body { padding: 2rem; }
+
+  .hidden { display: none !important; }
+
+  /* INTRO */
+  .intro-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+  .perk {
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .perk-icon { font-size: 20px; margin-bottom: 6px; }
+  .perk-text { font-size: 12px; color: var(--gray-400); line-height: 1.4; }
+
+  /* PROGRESS */
+  .progress-wrap { margin-bottom: 1.75rem; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--purple-600);
+    border-radius: 3px;
+    transition: width .35s ease;
+  }
+
+  /* QUESTION */
+  .question-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--purple-600);
+    margin-bottom: .5rem;
+  }
+  .question-text {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gray-900);
+    line-height: 1.35;
+    margin-bottom: 1.5rem;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    background: #fff;
+    transition: border-color .15s, background .15s, transform .1s;
+    user-select: none;
+  }
+  .opt:hover { border-color: var(--purple-200); background: var(--purple-50); }
+  .opt:active { transform: scale(.99); }
+  .opt.selected { border-color: var(--purple-600); background: var(--purple-50); }
+  .opt-letter {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    color: var(--gray-400);
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .opt.selected .opt-letter {
+    background: var(--purple-600);
+    border-color: var(--purple-600);
+    color: #fff;
+  }
+  .opt-text { font-size: 14px; color: var(--gray-900); line-height: 1.4; }
+
+  /* NAV BUTTONS */
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .btn {
+    padding: 11px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--gray-200);
+    background: #fff;
+    color: var(--gray-700);
+    transition: all .15s;
+    font-family: var(--font-body);
+  }
+  .btn:hover { background: var(--gray-100); border-color: var(--gray-400); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--purple-600);
+    border-color: var(--purple-600);
+    color: #fff;
+    flex: 1;
+  }
+  .btn-primary:hover { background: var(--purple-800); border-color: var(--purple-800); }
+  .btn-full { width: 100%; padding: 14px; font-size: 15px; }
+
+  /* CAPTURE */
+  .capture-intro {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+  .capture-intro .dot {
+    width: 48px; height: 48px;
+    background: var(--purple-50);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 1rem;
+  }
+  .capture-intro h2 {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 400;
+    margin-bottom: .5rem;
+  }
+  .capture-intro p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 5px; letter-spacing: .02em; }
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    background: #fff;
+    color: var(--gray-900);
+    font-family: var(--font-body);
+    transition: border-color .15s;
+    outline: none;
+  }
+  .form-group input:focus { border-color: var(--purple-600); }
+  .field-error { display: block; font-size: 12px; color: #E24B4A; margin-top: 4px; }
+  .field-error.hidden { display: none; }
+  .form-group input.invalid { border-color: #E24B4A; }
+  .privacy { font-size: 11px; color: var(--gray-400); text-align: center; margin-top: .75rem; }
+
+  /* RESULT */
+  .score-hero {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .score-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--purple-600);
+  }
+  .score-denom { font-size: 16px; color: var(--gray-400); }
+  .score-range { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+
+  .profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .result-section { margin-bottom: 1.5rem; }
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: .6rem;
+  }
+  .section-text { font-size: 14px; color: var(--gray-700); line-height: 1.7; }
+  .risk-box {
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border-left: 3px solid var(--gray-200);
+  }
+
+  .plan-items { display: flex; flex-direction: column; gap: 10px; }
+  .plan-item { display: flex; align-items: flex-start; gap: 12px; }
+  .plan-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .plan-desc { font-size: 13px; color: var(--gray-700); line-height: 1.6; }
+
+  .cta-box {
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    margin-top: 1.75rem;
+    text-align: center;
+    border: 1px solid;
+  }
+  .cta-box h3 {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 400;
+    margin-bottom: .6rem;
+    color: var(--gray-900);
+  }
+  .cta-box p { font-size: 13px; color: var(--gray-400); line-height: 1.7; margin-bottom: 1.25rem; }
+  .cta-btn {
+    display: inline-block;
+    padding: 13px 32px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity .15s, transform .1s;
+    font-family: var(--font-body);
+  }
+  .cta-btn:hover { opacity: .88; transform: translateY(-1px); }
+  .cta-sub { font-size: 11px; color: var(--gray-400); margin-top: .75rem; }
+
+  .restart-wrap { text-align: center; margin-top: 1.5rem; }
+  .restart-link {
+    font-size: 12px; color: var(--gray-400);
+    cursor: pointer; text-decoration: underline;
+    background: none; border: none; font-family: var(--font-body);
+  }
+  .restart-link:hover { color: var(--gray-700); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 2rem;
+    font-size: 12px;
+    color: var(--gray-400);
+    text-align: center;
+  }
+  .footer a { color: var(--purple-600); text-decoration: none; }
+
+  @media (max-width: 480px) {
+    .card-header { padding: 2rem 1.5rem 1.5rem; }
+    .card-body { padding: 1.5rem; }
+    .intro-perks { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="https://noslencolina.com" class="logo">Noslen<span>.</span></a>
+  <a href="https://noslencolina.com" class="back-link">← Volver al sitio</a>
+</div>
+
+<div class="card" id="card">
+
+  <!-- HEADER siempre visible -->
+  <div class="card-header">
+    <div class="tag">Test gratuito</div>
+    <h1>¿Por qué no avanzas financieramente?</h1>
+    <p>Descubre tu nivel real en 3 minutos</p>
+  </div>
+
+  <div class="card-body">
+
+    <!-- PANTALLA INTRO -->
+    <div id="screen-intro">
+      <div class="intro-perks">
+        <div class="perk">
+          <div class="perk-icon">🎯</div>
+          <div class="perk-text">10 preguntas clave</div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📊</div>
+          <div class="perk-text">Diagnóstico personalizado</div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">⚡</div>
+          <div class="perk-text">Plan de acción inmediata</div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="startTest()">Comenzar test →</button>
+    </div>
+
+    <!-- PANTALLA TEST -->
+    <div id="screen-test" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="step-label">Pregunta 1 de 10</span>
+          <span id="step-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+      </div>
+      <div class="question-num" id="q-num">01</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-opts"></div>
+      <div class="nav">
+        <button class="btn" id="btn-back" onclick="goBack()" disabled>Atrás</button>
+        <button class="btn btn-primary" id="btn-next" onclick="goNext()" disabled>Siguiente</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA CAPTURA -->
+    <div id="screen-capture" class="hidden">
+      <div class="capture-intro">
+        <div class="dot">✓</div>
+        <h2>Tu diagnóstico está listo</h2>
+        <p>Ingresa tus datos para ver tu perfil financiero personalizado y tu plan de acción concreto.</p>
+      </div>
+      <form id="capture-form" name="lead-test" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="lead-test">
+        <div class="form-group">
+          <label for="inp-name">Nombre</label>
+          <input type="text" id="inp-name" name="name" placeholder="¿Cómo te llamas?" autocomplete="given-name">
+          <span class="field-error hidden" id="err-name">Por favor ingresa tu nombre.</span>
+        </div>
+        <div class="form-group">
+          <label for="inp-email">Correo electrónico</label>
+          <input type="email" id="inp-email" name="email" placeholder="tu@correo.com" autocomplete="email">
+          <span class="field-error hidden" id="err-email">Por favor ingresa un correo válido.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:.5rem" id="btn-submit">Ver mi diagnóstico →</button>
+      </form>
+      <p class="privacy">Tu información es privada. Sin spam, nunca.</p>
+    </div>
+
+    <!-- PANTALLA RESULTADO -->
+    <div id="screen-result" class="hidden"></div>
+
+  </div>
+</div>
+
+<div class="footer">
+  &copy; 2025 <a href="https://noslencolina.com">Noslen Colina</a> — Consultoría financiera
+</div>
+
+<form name="lead-test" method="POST" data-netlify="true" hidden>
+  <input type="text" name="name" />
+  <input type="email" name="email" />
+</form>
+
+<script>
+const questions = [
+  { q: "¿Sabes exactamente en qué se va tu dinero cada mes?", opts: ["No tengo idea", "Tengo una idea general", "Lo registro parcialmente", "Lo tengo completamente claro"] },
+  { q: "¿Tienes un sistema para organizar tus finanzas?", opts: ["Ninguno", "Intentos sin constancia", "Algo básico funcionando", "Sistema claro y constante"] },
+  { q: "¿Qué tan preparado estás ante una emergencia?", opts: ["Nada preparado", "Podría sobrevivir poco tiempo", "Tengo algo de respaldo", "Tengo fondo sólido"] },
+  { q: "¿Ahorras de forma consistente?", opts: ["Nunca", "A veces", "Sí, pero sin estrategia", "Sí, con objetivo claro"] },
+  { q: "¿Tienes claridad sobre tus metas financieras?", opts: ["Ninguna", "Muy generales", "Definidas pero no estructuradas", "Claras y planificadas"] },
+  { q: "¿Tu dinero crece o solo se mantiene?", opts: ["Disminuye", "Se mantiene", "Crece poco", "Crece estratégicamente"] },
+  { q: "¿Tomas decisiones financieras con información?", opts: ["No", "A veces", "Frecuentemente", "Siempre"] },
+  { q: "¿Separas finanzas personales y (si aplica) de negocio?", opts: ["No", "A veces", "Casi siempre", "Totalmente"] },
+  { q: "¿Sientes control sobre tu dinero?", opts: ["Ninguno", "Poco", "Moderado", "Total"] },
+  { q: "¿Tienes un plan para aumentar tus ingresos?", opts: ["No", "Idea vaga", "Algunas acciones concretas", "Estrategia clara y activa"] }
+];
+
+const profiles = [
+  {
+    range: "10–18 pts", badge: "Desorden financiero",
+    badgeBg: "#E24B4A", badgeTxt: "#fff",
+    cardBg: "#FCEBEB", cardBorder: "#F09595",
+    tagBg: "#FAECE7", tagTxt: "#993C1D",
+    riskBorder: "#E24B4A",
+    diag: "No tienes control ni estructura. Tu dinero se va sin dirección y eso genera estrés constante, aunque trabajes duro.",
+    risk: "Cada mes que pasa sin orden financiero acumula deuda oculta de oportunidades. El estrés económico no desaparece solo.",
+    plan: [
+      { tag: "Hoy", desc: "Anota todos tus gastos del día, sin excepción. Solo lo que sale de tu bolsillo." },
+      { tag: "Esta semana", desc: "Identifica tus 3 principales fugas de dinero: gastos recurrentes que no recuerdas hacer." },
+      { tag: "Este mes", desc: "Crea tu primer sistema básico de 3 categorías: necesidades, ahorro y gastos variables." }
+    ],
+    ctaBg: "#FCEBEB", ctaBorder: "#F09595",
+    ctaTitle: "Tu situación tiene solución — y es más rápida de lo que crees",
+    ctaText: "En una sesión estratégica de 25 minutos te ayudo a identificar exactamente dónde está el desorden y qué mover primero para recuperar el control.",
+    ctaBtn: "Agendar sesión gratuita →",
+    ctaBtnBg: "#E24B4A", ctaBtnTxt: "#fff",
+    ctaSub: "Sin compromiso. Solo claridad.",
+    ctaLink: "https://noslencolina.com/contacto"
+  },
+  {
+    range: "19–25 pts", badge: "Sobreviviendo sin estrategia",
+    badgeBg: "#BA7517", badgeTxt: "#fff",
+    cardBg: "#FAEEDA", cardBorder: "#FAC775",
+    tagBg: "#FAEEDA", tagTxt: "#854F0B",
+    riskBorder: "#BA7517",
+    diag: "Haces esfuerzos reales, pero sin una estructura que los sostenga. Trabajas constantemente y sientes que no avanzas al ritmo que deberías.",
+    risk: "El peligro no es la falta de esfuerzo — es que el esfuerzo sin dirección te mantiene ocupado sin hacerte crecer.",
+    plan: [
+      { tag: "Hoy", desc: "Detecta 3 hábitos financieros que sabes que te están costando dinero." },
+      { tag: "Esta semana", desc: "Elige el hábito más dañino y define UNA acción concreta para corregirlo." },
+      { tag: "Este mes", desc: "Define tu primera meta financiera específica con número, fecha y responsable: tú." }
+    ],
+    ctaBg: "#FAEEDA", ctaBorder: "#FAC775",
+    ctaTitle: "Tienes el motor encendido. Solo falta la dirección correcta",
+    ctaText: "Una sesión estratégica de 25 minutos me permite identificar qué ajuste tiene el mayor impacto en tu situación actual, para que tus esfuerzos se traduzcan en resultados reales.",
+    ctaBtn: "Quiero agendar mi sesión →",
+    ctaBtnBg: "#BA7517", ctaBtnTxt: "#fff",
+    ctaSub: "25 minutos. Sin costo. Con foco.",
+    ctaLink: "https://noslencolina.com/contacto"
+  },
+  {
+    range: "26–32 pts", badge: "Estable pero estancado",
+    badgeBg: "#3B6D11", badgeTxt: "#fff",
+    cardBg: "#EAF3DE", cardBorder: "#C0DD97",
+    tagBg: "#EAF3DE", tagTxt: "#3B6D11",
+    riskBorder: "#3B6D11",
+    diag: "Tienes una base sólida y hábitos razonables. El problema es que la estabilidad se convirtió en zona de confort y llevas tiempo sin crecer de verdad.",
+    risk: "La zona cómoda es la trampa más costosa que existe. No duele, no asusta — y por eso puede robarte años de crecimiento real.",
+    plan: [
+      { tag: "Hoy", desc: "Define una meta de crecimiento concreta: ¿cuánto quieres ganar o acumular en 12 meses?" },
+      { tag: "Esta semana", desc: "Revisa tu estrategia actual e identifica qué está frenando el crecimiento." },
+      { tag: "Este mes", desc: "Inicia una nueva fuente de ingresos o activa una inversión que lleva tiempo pendiente." }
+    ],
+    ctaBg: "#EAF3DE", ctaBorder: "#C0DD97",
+    ctaTitle: "La base está. Ahora es momento de escalar",
+    ctaText: "Trabajo con profesionales en tu situación para diseñar la estrategia que los saca de la zona estable y los lleva al crecimiento real. Hablemos sobre tu siguiente nivel.",
+    ctaBtn: "Agendar llamada estratégica →",
+    ctaBtnBg: "#3B6D11", ctaBtnTxt: "#fff",
+    ctaSub: "Para quienes ya tienen base y quieren crecer.",
+    ctaLink: "https://noslencolina.com/contacto"
+  },
+  {
+    range: "33–40 pts", badge: "Crecimiento consciente",
+    badgeBg: "#534AB7", badgeTxt: "#fff",
+    cardBg: "#EEEDFE", cardBorder: "#AFA9EC",
+    tagBg: "#EEEDFE", tagTxt: "#3C3489",
+    riskBorder: "#534AB7",
+    diag: "Tienes control, dirección y hábitos sólidos. Estás en el grupo minoritario de personas que gestionan su dinero con intención real.",
+    risk: "El siguiente obstáculo no es técnico — es de visión. Sin una meta más grande que la estabilidad, el sistema empieza a girar en círculos.",
+    plan: [
+      { tag: "Hoy", desc: "Redefine tus metas. ¿Siguen siendo ambiciosas o ya se convirtieron en rutina?" },
+      { tag: "Esta semana", desc: "Optimiza al menos un flujo de ingresos: automatiza, delega o escala algo existente." },
+      { tag: "Este mes", desc: "Diseña el siguiente nivel de tu sistema financiero con metas a 3 y 5 años." }
+    ],
+    ctaBg: "#EEEDFE", ctaBorder: "#AFA9EC",
+    ctaTitle: "Estás listo para el siguiente nivel de visión",
+    ctaText: "Personas con tu perfil son las que más aprovechan un espacio estratégico de alto nivel. Te invito a una conversación para explorar cómo llevar tu sistema financiero y emprendedor al próximo escalón.",
+    ctaBtn: "Quiero esa conversación →",
+    ctaBtnBg: "#534AB7", ctaBtnTxt: "#fff",
+    ctaSub: "Para perfiles avanzados que buscan escalar con intención.",
+    ctaLink: "https://noslencolina.com/contacto"
+  }
+];
+
+let current = 0;
+let answers = Array(10).fill(null);
+
+function startTest() {
+  show('screen-test');
+  hide('screen-intro');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const nums = ['01','02','03','04','05','06','07','08','09','10'];
+  const letters = ['A','B','C','D'];
+  const pct = Math.round((current / 10) * 100);
+
+  document.getElementById('q-num').textContent = nums[current];
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('step-label').textContent = 'Pregunta ' + (current + 1) + ' de 10';
+  document.getElementById('step-pct').textContent = pct + '%';
+  document.getElementById('prog').style.width = pct + '%';
+
+  const opts = document.getElementById('q-opts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[current] === i ? ' selected' : '');
+    div.innerHTML = '<div class="opt-letter">' + letters[i] + '</div><div class="opt-text">' + o + '</div>';
+    div.onclick = () => selectOpt(i);
+    opts.appendChild(div);
+  });
+
+  document.getElementById('btn-next').disabled = answers[current] === null;
+  document.getElementById('btn-next').textContent = current === 9 ? 'Ver mi diagnóstico →' : 'Siguiente →';
+  document.getElementById('btn-back').disabled = current === 0;
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goNext() {
+  if (answers[current] === null) return;
+  if (current === 9) {
+    hide('screen-test');
+    show('screen-capture');
+  } else {
+    current++;
+    renderQuestion();
+  }
+}
+
+function goBack() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function getProfile() {
+  const score = answers.reduce((s, a) => s + (a + 1), 0);
+  if (score <= 18) return { score, p: profiles[0] };
+  if (score <= 25) return { score, p: profiles[1] };
+  if (score <= 32) return { score, p: profiles[2] };
+  return { score, p: profiles[3] };
+}
+
+function showResult() {
+  const name = document.getElementById('inp-name').value.trim();
+  const { score, p } = getProfile();
+  const greeting = name ? '<strong>' + name + '</strong>, tu' : 'Tu';
+
+  const planHTML = p.plan.map(item =>
+    '<div class="plan-item">' +
+    '<span class="plan-tag" style="background:' + p.tagBg + ';color:' + p.tagTxt + '">' + item.tag + '</span>' +
+    '<span class="plan-desc">' + item.desc + '</span>' +
+    '</div>'
+  ).join('');
+
+  hide('screen-capture');
+  const el = document.getElementById('screen-result');
+  show('screen-result');
+
+  el.innerHTML =
+    '<div class="score-hero">' +
+      '<div class="score-num">' + score + '<span class="score-denom"> /40</span></div>' +
+      '<div class="score-range">' + p.range + '</div>' +
+    '</div>' +
+
+    '<span class="profile-badge" style="background:' + p.badgeBg + ';color:' + p.badgeTxt + '">' + p.badge + '</span>' +
+
+    '<div class="result-section">' +
+      '<div class="section-label">Diagnóstico</div>' +
+      '<div class="section-text">' + greeting + ' diagnóstico: ' + p.diag + '</div>' +
+    '</div>' +
+
+    '<div class="result-section">' +
+      '<div class="section-label">Riesgo principal</div>' +
+      '<div class="risk-box" style="border-left-color:' + p.riskBorder + '">' +
+        '<div class="section-text">' + p.risk + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="result-section">' +
+      '<div class="section-label">Tu micro plan de acción</div>' +
+      '<div class="plan-items">' + planHTML + '</div>' +
+    '</div>' +
+
+    '<div class="cta-box" style="background:' + p.ctaBg + ';border-color:' + p.ctaBorder + '">' +
+      '<h3>' + p.ctaTitle + '</h3>' +
+      '<p>' + p.ctaText + '</p>' +
+      '<a href="' + p.ctaLink + '" class="cta-btn" style="background:' + p.ctaBtnBg + ';color:' + p.ctaBtnTxt + '">' + p.ctaBtn + '</a>' +
+      '<div class="cta-sub">' + p.ctaSub + '</div>' +
+    '</div>' +
+
+    '<div class="restart-wrap">' +
+      '<button class="restart-link" onclick="restart()">Reiniciar el test</button>' +
+    '</div>';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('capture-form');
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const nameVal = document.getElementById('inp-name').value.trim();
+    const emailVal = document.getElementById('inp-email').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let valid = true;
+
+    const nameInput = document.getElementById('inp-name');
+    const emailInput = document.getElementById('inp-email');
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+
+    nameInput.classList.remove('invalid');
+    emailInput.classList.remove('invalid');
+    errName.classList.add('hidden');
+    errEmail.classList.add('hidden');
+
+    if (!nameVal) {
+      nameInput.classList.add('invalid');
+      errName.classList.remove('hidden');
+      valid = false;
+    }
+    if (!emailVal || !emailRegex.test(emailVal)) {
+      emailInput.classList.add('invalid');
+      errEmail.classList.remove('hidden');
+      valid = false;
+    }
+    if (!valid) return;
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const formData = new URLSearchParams();
+    formData.append('form-name', 'lead-test');
+    formData.append('name', nameVal);
+    formData.append('email', emailVal);
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData.toString()
+    })
+    .then(function () { showResult(); })
+    .catch(function () { showResult(); });
+  });
+});
+
+function restart() {
+  current = 0;
+  answers = Array(10).fill(null);
+  hide('screen-result');
+  show('screen-intro');
+}
+
+function show(id) { document.getElementById(id).classList.remove('hidden'); }
+function hide(id) { document.getElementById(id).classList.add('hidden'); }
+</script>
+</body>
+</html>
